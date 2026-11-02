@@ -11,7 +11,11 @@ export default defineConfig({
         sidebar: [
             {
                 text: "Lit",
-                items: [{ text: "Context", link: "/lit-context" }],
+                items: [
+                    { text: "Context", link: "/lit-context" },
+                    { text: "Mixins", link: "/mixins" },
+                    { text: "Object", link: "/object" },
+                ],
             },
         ],
         socialLinks: [

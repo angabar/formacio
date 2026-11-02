@@ -1,5 +1,62 @@
+/* Variables del tema para bloques de código (descomentar para sobrescribir) */
+:root {
+    /* --vp-code-block-bg: #1e1e2e; */
+    /* --vp-code-block-color: #cdd6f4; */
+    /* --vp-code-font-size: 0.875em; */
+    /* --vp-code-line-height: 1.7; */
+}
+
+/* Contenedor del bloque */
+.vp-doc {
+}
+
+/* Fuerza la impresión de los fondos */
+.vp-doc div[class*="language-"],
+.vp-doc div[class*="language-"] pre,
+.vp-doc :not(pre) > code {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* Contenido del código */
 .vp-doc div[class*="language-"] pre,
 .vp-doc div[class*="language-"] code {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+}
+
+/* Solo bloques javascript */
+.vp-doc div.language-javascript pre,
+.vp-doc div.language-javascript code {
+}
+
+/* Color negro forzado (anula los colores de Shiki en claro y oscuro) */
+.vp-doc div.language-javascript code,
+.vp-doc div.language-javascript code span {
+    font-family: "Gintronic";
+}
+
+/* Cada línea */
+.vp-doc code .line {
+}
+
+/* Etiqueta del lenguaje (arriba a la derecha) */
+.vp-doc div[class*="language-"] > span.lang {
+    display: none;
+}
+
+/* Botón de copiar */
+.vp-doc > button.copy {
+}
+
+/* Código inline (`así`) */
+.vp-doc :not(pre) > code {
+    font-family: "Gintronic";
+}
+
+.VPNav,
+.VPSidebar,
+.aside,
+.aside-container {
+    display: none;
 }

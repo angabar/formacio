@@ -16,7 +16,7 @@ Context is very similar to React's Context, or to dependency injection systems l
 
 Using context involves a context object (sometimes called a key), a provider and a consumer, which communicate using the context object.
 
-Context definition (`logger-context.ts`):
+**Context definition (`logger-context.ts`):**
 
 ```javascript
 import {createContext} from '@lit/context';
@@ -25,7 +25,7 @@ export type {Logger} from 'my-logging-library';
 export const loggerContext = createContext<Logger>('logger');
 ```
 
-Provider:
+**Provider:**
 
 ```javascript
 import {LitElement, property, html} from 'lit';
@@ -37,16 +37,16 @@ import {loggerContext} from './logger-context.js';
 @customElement('my-app')
 class MyApp extends LitElement {
 
-@provide({context: loggerContext})
-logger = new Logger();
+  @provide({context: loggerContext})
+  logger = new Logger();
 
-render() {
-return html`...`;
-}
+  render() {
+    return html`...`;
+  }
 }
 ```
 
-Consumer:
+**Consumer:**
 
 ```javascript
 import {LitElement, property} from 'lit';
@@ -56,13 +56,13 @@ import {type Logger, loggerContext} from './logger-context.js';
 
 export class MyElement extends LitElement {
 
-@consume({context: loggerContext})
-@property({attribute: false})
-public logger?: Logger;
+  @consume({context: loggerContext})
+  @property({attribute: false})
+  public logger?: Logger;
 
-private doThing() {
-this.logger?.log('A thing was done');
-}
+  private doThing() {
+    this.logger?.log('A thing was done');
+  }
 }
 ```
 
@@ -118,8 +118,8 @@ In case of a mistake like this:
 const myContext = createContext<Logger>(Symbol('logger'));
 
 class MyElement extends LitElement {
-@provide({context: myContext})
-name: string
+  @provide({context: myContext})
+  name: string
 }
 ```
 
@@ -161,8 +161,8 @@ import {provide} from '@lit/context';
 import {myContext, MyData} from './my-context.js';
 
 class MyApp extends LitElement {
-@provide({context: myContext})
-myData: MyData;
+  @provide({context: myContext})
+  myData: MyData;
 }
 ```
 
@@ -198,7 +198,7 @@ import {ContextProvider} from '@lit/context';
 import {myContext} from './my-context.js';
 
 export class MyApp extends LitElement {
-private \_provider = new ContextProvider(this, {context: myContext});
+  private _provider = new ContextProvider(this, {context: myContext});
 }
 ```
 
@@ -228,8 +228,8 @@ import {consume} from '@lit/context';
 import {myContext, MyData} from './my-context.js';
 
 class MyElement extends LitElement {
-@consume({context: myContext})
-myData: MyData;
+  @consume({context: myContext})
+  myData: MyData;
 }
 ```
 
@@ -245,12 +245,12 @@ import {ContextConsumer} from '@lit/context';
 import {myContext} from './my-context.js';
 
 export class MyElement extends LitElement {
-private _myData = new ContextConsumer(this, {context: myContext});
+  private _myData = new ContextConsumer(this, {context: myContext});
 
-render() {
-const myData = this._myData.value;
-return html`...`;
-}
+  render() {
+    const myData = this._myData.value;
+    return html`...`;
+  }
 }
 ```
 
@@ -269,10 +269,10 @@ and the ContextConsumer controller:
 
 ```javascript
 private _myData = new ContextConsumer(this,
-{
-context: myContext,
-subscribe: true,
-}
+  {
+    context: myContext,
+    subscribe: true,
+  }
 );
 ```
 
@@ -403,11 +403,11 @@ import {ContextProvider} from '@lit/context';
 
 ```javascript
 ContextProvider(
-host: ReactiveElement,
-options: {
-context: T,
-initialValue?: ContextType<T>
-}
+  host: ReactiveElement,
+  options: {
+    context: T,
+    initialValue?: ContextType<T>
+  }
 )
 ```
 
@@ -433,12 +433,12 @@ import {ContextConsumer} from '@lit/context';
 
 ```javascript
 ContextConsumer(
-host: HostElement,
-options: {
-context: C,
-callback?: (value: ContextType<C>, dispose?: () => void) => void,
-subscribe?: boolean = false
-}
+  host: HostElement,
+  options: {
+    context: C,
+    callback?: (value: ContextType<C>, dispose?: () => void) => void,
+    subscribe?: boolean = false
+  }
 )
 ```
 
@@ -538,7 +538,7 @@ import {type ContextCallback} from '@lit/context';
 
 ```javascript
 type ContextCallback<ValueType> = (
-value: ValueType,
-unsubscribe?: () => void
+  value: ValueType,
+  unsubscribe?: () => void
 ) => void;
 ```
