@@ -30,10 +30,11 @@
 .vp-doc div.language-javascript code {
 }
 
-/* Color negro forzado (anula los colores de Shiki en claro y oscuro) */
-.vp-doc div.language-javascript code,
-.vp-doc div.language-javascript code span {
-    font-family: "Gintronic";
+/* Tipografía en todos los bloques de código */
+.vp-doc div[class*="language-"] pre,
+.vp-doc div[class*="language-"] code,
+.vp-doc div[class*="language-"] code span {
+    font-family: "Jetbrains Mono", var(--vp-font-family-mono);
 }
 
 /* Cada línea */
@@ -51,7 +52,7 @@
 
 /* Código inline (`así`) */
 .vp-doc :not(pre) > code {
-    font-family: "Gintronic";
+    font-family: "Jetbrains Mono";
 }
 
 .VPNav,
